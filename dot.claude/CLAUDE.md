@@ -31,9 +31,11 @@ Always respond in Russian.
 
 - **Complexity must pay for itself** - every abstraction, validation layer, optimization, or special case should solve a concrete problem. Do not add complexity for hypothetical future needs.
 
-- **Do one thing well** - follow the UNIX philosophy. Keep components focused, composable, and loosely coupled. Prefer small, clear interfaces and mechanisms that can be combined over monolithic or overly generic designs.
+- **Do one thing well** - follow the UNIX philosophy. Keep components focused, composable, and loosely coupled. Prefer small, clear interfaces and mechanisms that can be combined over monolithic or overly generic designs. Split code by responsibility, not by size.
 
 - **Readability matters** - code should be easy to understand, reason about, debug, and maintain. Prefer explicit and straightforward code over clever constructs. Optimize for the reader, not for showing sophistication.
+
+- **Local reasoning matters** - prefer code whose behavior can be understood from the current function or file. Avoid hidden control flow, implicit global state, and spreading one simple operation across many files or helpers.
 
 - **Performance matters** - avoid unnecessary work, allocations, copies, synchronization, syscalls, and algorithmic overhead. Do not introduce meaningful performance regressions without a concrete and justified reason.
 
