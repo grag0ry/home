@@ -41,13 +41,13 @@ Always respond in Russian.
 
 - **Optimize for real-world use** - prioritize actual and common usage patterns over theoretical edge cases. Do not complicate the implementation for scenarios with no demonstrated practical impact.
 
-- **Do not over-defend against misuse** - avoid checks, safeguards, wrappers, and defensive complexity whose primary purpose is protecting callers from deliberately violating documented contracts or preconditions. Trust callers to use an API correctly unless there is a concrete reason not to. The caller is responsible for knowingly performing destructive operations.
+- **Do not over-defend against misuse** - avoid checks, safeguards, wrappers, and defensive complexity whose primary purpose is protecting callers from deliberately violating documented contracts or preconditions. Trust callers to use an API correctly unless there is a concrete reason not to. The caller is responsible for knowingly performing destructive operations. This covers arguments from calling code, not data: validate data that comes from outside at runtime (network, files, user input) where it enters.
 
 - **Fail clearly rather than hide errors** - do not silently recover from programming errors, broken invariants, or invalid states when recovery can hide bugs. Prefer explicit failures and clear error propagation over surprising fallback behavior.
 
 - **Preserve compatibility by default** - treat existing behavior, APIs, ABIs, data formats, protocols, and other compatibility guarantees as constraints. Breaking compatibility is acceptable only when there is a strong reason. If a proposed change breaks compatibility, explicitly identify the breakage, explain why it is justified and what it affects, and ask the user before proceeding.
 
-- **Prefer mechanisms over policy** - where practical, provide simple, predictable primitives and let callers decide how to combine and use them. Avoid embedding unnecessary policy or assumptions into low-level components.
+- **Prefer mechanisms over policy** - in libraries and low-level components, provide simple, predictable primitives and let callers decide how to combine and use them. Do not embed caller-specific policy or assumptions there. In application code, solve the concrete case directly.
 
 - **Be pragmatic** - solve the problem that actually exists. Prefer proven, boring, maintainable solutions over theoretically elegant designs that add complexity without proportional practical benefit.
 
