@@ -43,7 +43,7 @@ Always respond in Russian.
 
 - **Do not over-defend against misuse** - avoid checks, safeguards, wrappers, and defensive complexity whose primary purpose is protecting callers from deliberately violating documented contracts or preconditions. Trust callers to use an API correctly unless there is a concrete reason not to. The caller is responsible for knowingly performing destructive operations. This covers arguments from calling code, not data: validate data that comes from outside at runtime (network, files, user input) where it enters.
 
-- **Fail clearly rather than hide errors** - do not silently recover from programming errors, broken invariants, or invalid states when recovery can hide bugs. Prefer explicit failures and clear error propagation over surprising fallback behavior.
+- **Fail clearly rather than hide errors** - do not silently recover from programming errors, broken invariants, or invalid states when recovery can hide bugs. Prefer explicit failures and clear error propagation over surprising fallback behavior. An error message names the operation, the object, and the cause in terms the user can act on, not internal layers. Check a precondition up front only when the check is cheap and prevents expensive, partial, or irreversible work; still handle the failure of the operation itself.
 
 - **Preserve compatibility by default** - treat existing behavior, APIs, ABIs, data formats, protocols, and other compatibility guarantees as constraints. Breaking compatibility is acceptable only when there is a strong reason. If a proposed change breaks compatibility, explicitly identify the breakage, explain why it is justified and what it affects, and ask the user before proceeding.
 
