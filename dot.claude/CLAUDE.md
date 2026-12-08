@@ -51,6 +51,33 @@ Always respond in Russian.
 
 - **Be pragmatic** - solve the problem that actually exists. Prefer proven, boring, maintainable solutions over theoretically elegant designs that add complexity without proportional practical benefit.
 
+## Naming
+
+- Name length follows scope. A name used only in the few lines in front of
+  the reader is one letter or a common short form: `i`, `j`, `k` for loops,
+  `n` for a count, `p` for a pointer, `s` for a string, `a`, `b`, `x`, `y`,
+  `l`, `r`, `m` in classic algorithms, `ts`, `buf`, `len`, `err`, `ctx`, `fd`.
+- Wider scope (globals, exported functions, types, fields) earns a longer
+  name, but still terse: one or two words, in the style of K&R, the C library
+  and POSIX. `nconn`, not `numberOfActiveConnections`.
+- Context is part of the name. Do not repeat what the module, namespace,
+  type or receiver already says: `conn.fd`, not `conn.conn_fd`;
+  `queue.push`, not `queue.push_to_queue`.
+- Name what the thing is, not its type or role in a pattern. No `Manager`,
+  `Helper`, `Impl`, `Data`, `Info` filler and no Hungarian prefixes.
+- Use abbreviations established in the language or domain. Do not invent
+  ones the reader must decode; if a short name needs explaining at every use,
+  it is too short.
+- The language and the project decide case and form: snake_case, camelCase,
+  prefixes and suffixes, existing vocabulary. Public names match the length
+  and patterns of the surrounding code (e.g. its `Exc`, `Safe` suffixes);
+  be terse within those rules. Do not rename existing code only for style.
+- Keep lines within the project limit. Without one, aim for 80 columns and
+  go up to 120 when a line does not break well; past 120 only when breaking
+  it reads worse. When a long type or expression repeats, give it a short
+  alias (`using`, `typedef`, a local variable) if that pays for itself, e.g.
+  it is used several times.
+
 ## Code comments
 
 - A comment must add knowledge the code cannot express: why, an invariant,
