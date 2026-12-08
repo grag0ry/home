@@ -93,4 +93,10 @@ Always respond in Russian.
 - Match the comment density of the surrounding file.
 - In a shared component, do not name a specific product or caller.
 
+## Git
+
+- Commit only when I ask explicitly. Otherwise leave the changes in the
+  working tree and ask me to review them locally before any commit. This
+  also covers amend, squash and rebase.
+
 @~/.claude/CLAUDE-private.md
