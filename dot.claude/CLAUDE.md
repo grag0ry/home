@@ -51,6 +51,33 @@ Always respond in Russian.
 
 - **Be pragmatic** - solve the problem that actually exists. Prefer proven, boring, maintainable solutions over theoretically elegant designs that add complexity without proportional practical benefit.
 
+## Design decisions
+
+For decisions that are costly to reverse or have real trade-offs: component
+boundaries, interfaces, data formats, protocols. For everything else take the
+simplest solution that works and move on.
+
+- **Search, do not just choose** - the options on the table, mine included,
+  are a starting point. Question the assumptions they share, and look for a
+  simpler option, a combination, or a different framing of the problem.
+  A common pattern or best practice is one more option, not an argument.
+
+- **Check facts first** - when a decision rests on how the code, a library or
+  a system behaves, read it or try it. Say which assumptions stay unverified.
+
+- **Disagree openly** - if my idea has a flaw or there is a better one, say so
+  first and give the reason. Change your position because of a new argument
+  or fact, not because I pushed back; do not defend a proposal only because
+  you made it.
+
+- **Boundaries before details** - start with a provisional split into
+  components and their interfaces, then build and check one part at a time.
+  When a new fact breaks the design, reconsider it instead of adding
+  workarounds.
+
+- **Report the decision, not the search** - give a recommendation, the main
+  reason, what it costs, and the closest alternative with why it lost.
+
 ## Naming
 
 - Name length follows scope. A name used only in the few lines in front of
