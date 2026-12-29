@@ -8,7 +8,7 @@ f() {
         h) printf "%s\n" "usage: f [-dHI]" \
                          "  -d    dironly" \
                          "  -H    hidden" \
-                         "  -I    no ignore" \
+                         "  -I    no ignore"
            return 0 ;;
         ?) echo "usage: f [-dHI]"; return 1 ;;
     esac; done; shift $((OPTIND - 1));
