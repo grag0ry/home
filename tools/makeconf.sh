@@ -71,6 +71,7 @@ fi
 : "${CFG_APP_GUM=1}"
 : "${CFG_APP_GLOW=1}"
 : "${CFG_APP_PANDOC=1}"
+: "${CFG_APP_OPENCODE=}"
 
 while IFS= read -r var; do
     if [[ -n ${!var:-} ]]; then

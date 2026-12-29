@@ -22,6 +22,9 @@ endif
 ifneq ($(CFG_APP_PANDOC),)
 $(call subdir,pandoc)
 endif
+ifneq ($(CFG_APP_OPENCODE),)
+$(call subdir,opencode)
+endif
 ifneq ($(CFG_APP_SSHSEAL),)
 $(call subdir,sshseal)
 endif
