@@ -7,8 +7,6 @@
   Makefile.
 - A new file is not installed until its Makefile has an `install` line, and a
   new directory needs a `subdir` line in the parent Makefile.
-- `apps/` downloads or builds third-party programs. `dot.local/bin/` holds my
-  own scripts.
 - `dot.claude/CLAUDE.md` is not about this repo. It is the source of my global
   instructions, `~/.claude/CLAUDE.md`, and opencode reads it too. Edit it
   here, not in `~`, and keep the wording neutral to the tool.
@@ -22,6 +20,8 @@
 
 - `config.mk` holds the `CFG_*` flags of this machine and is not in git. Read
   it to see what is enabled; other machines have other flags.
+- To change a flag, edit `config.mk`: `make CFG_X=...` has no effect, because
+  the file uses `override`.
 - A new flag gets its default in `tools/makeconf.sh`; `make config` then adds
   it to `config.mk` and keeps the values already there.
 - When a `*.in` file exists, edit it, not the generated file next to it. Add a
@@ -52,7 +52,6 @@
 - Secrets and private settings stay out of git. They go into files that the
   installed ones include: `~/.gitconfig-private`,
   `~/.config/bash/env.private.bash`, `~/.claude/CLAUDE-private.md`.
-- Colors are moonfly (`bluz71/vim-moonfly-colors`). The tmux, kitty, fzf and
-  bat themes are downloaded; the others are maintained by hand.
-- Commit subjects are short: `<area>: <change>`, for example
-  `opencode: add moonfly theme`.
+- Colors are moonfly (`bluz71/vim-moonfly-colors`). Do not edit the tmux,
+  kitty, fzf and bat themes: the build downloads them. The other themes are
+  maintained by hand.
