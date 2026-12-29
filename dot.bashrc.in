@@ -22,11 +22,21 @@ alias cat="bat"
 
 ts() { tmux new -A -s "$1"; }
 
+m4_ifdef(<[M4_CFG_CLAUDE]>, <[
 claude() {
     local root
     root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD
     (cd "$root" && command claude "$@")
 }
+]>)
+
+m4_ifdef(<[M4_CFG_APP_OPENCODE]>, <[
+opencode() {
+    local root
+    root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD
+    (cd "$root" && command opencode "$@")
+}
+]>)
 
 if [[ -v NERDFONTS ]]; then
     _eza="eza --icons=always"
