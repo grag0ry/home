@@ -17,6 +17,19 @@ function Copy-ItemForceDirs {
     Copy-Item -Path $Source -Destination $Destination -Force
 }
 
+function Get-FileForceDirs {
+    param(
+        [Parameter(Mandatory)]
+        [string]$Uri,
+        [Parameter(Mandatory)]
+        [string]$Destination
+    )
+    $destDir = Split-Path $Destination
+    Write-Host "[DL] $Uri -> $Destination"
+    New-Item -ItemType Directory -Force -Path $destDir | Out-Null
+    Invoke-WebRequest -UseBasicParsing -Uri $Uri -OutFile $Destination
+}
+
 function Update-ScoopShim {
     param(
         [Parameter(Mandatory)]
@@ -98,7 +111,7 @@ Copy-ItemForceDirs "$ScriptDir\profile.ps1" $PROFILE.CurrentUserAllHosts
 Copy-ItemForceDirs "$ScriptDir\profile.ps1" $pwshProfile
 Copy-ItemForceDirs "$ScriptDir\..\dot.config\ripgrep\config" "$ScoopPersist\ripgrep\config"
 Copy-ItemForceDirs "$ScriptDir\..\dot.config\bat\config" "$ScoopPersist\bat\config"
-Copy-ItemForceDirs "$ScriptDir\..\dot.config\bat\themes\Moonfly.tmTheme" "$ScoopPersist\bat\themes\Moonfly.tmTheme"
+Get-FileForceDirs "https://raw.githubusercontent.com/bluz71/fly16-bat/master/fly16.tmTheme" "$ScoopPersist\bat\themes\fly16.tmTheme"
 Copy-ItemForceDirs "$ScriptDir\..\dot.config\delta\config" "$ScoopPersist\delta\config"
 Copy-M4 "$ScriptDir\..\dot.gitconfig.in" "$env:USERPROFILE\.gitconfig"
 Copy-ItemForceDirs "$ScriptDir\..\dot.gitignore" "$env:USERPROFILE\.gitignore"
