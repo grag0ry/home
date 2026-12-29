@@ -1,11 +1,11 @@
-# Global Claude Code instructions
+# Global instructions
 
 ## Available CLI tools
 
 Besides standard GNU/coreutils, the following modern Rust-based utilities are installed:
 
 - `fd` — fast alternative to `find`
-- `rg` (ripgrep) — fast grep (also used internally by the Grep tool)
+- `rg` (ripgrep) — fast grep (also used internally by the grep tool)
 - `bat` — `cat` with syntax highlighting, useful in pipelines
 - `delta` — syntax-highlighted git diff pager
 - `dos2unix` / `unix2dos` — CRLF<->LF conversion; prefer these over ad-hoc
@@ -17,8 +17,8 @@ Not on `PATH`, call by full path (dir: `~/projects/vimdevpack/devenv/bin/`):
 - `ty` — Python type checker (Astral)
 - `shellcheck` — shell script linter
 
-Use these in `Bash` tool calls when they offer a cleaner solution than standard
-coreutils. Still prefer dedicated tools (Grep, Glob, Read) over Bash for
+Use these in shell commands when they offer a cleaner solution than standard
+coreutils. Still prefer dedicated tools (grep, glob, read) over shell for
 standard file search and reading operations.
 
 ## Language

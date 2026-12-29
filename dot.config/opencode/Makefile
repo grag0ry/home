@@ -1,0 +1,6 @@
+include ../../common.mk
+
+$(call install,00644,opencode.json)
+$(call install-symlink,../../.claude/CLAUDE.md,AGENTS.md)
+
+$(call update-simple)
