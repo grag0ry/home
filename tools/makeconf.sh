@@ -72,6 +72,7 @@ fi
 : "${CFG_APP_GLOW=1}"
 : "${CFG_APP_PANDOC=1}"
 : "${CFG_APP_OPENCODE=}"
+: "${CFG_CLAUDE=$([[ -n $(command -v claude) ]] && echo 1 || :)}"
 
 while IFS= read -r var; do
     if [[ -n ${!var:-} ]]; then

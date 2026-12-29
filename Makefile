@@ -2,7 +2,9 @@ include common.mk
 
 $(call subdir,dot.config)
 $(call subdir,dot.local)
+ifneq ($(or $(CFG_CLAUDE),$(CFG_APP_OPENCODE)),)
 $(call subdir,dot.claude)
+endif
 $(call subdir,apps)
 
 $(call dl-gh-raw,bluz71/vim-moonfly-colors,master,extras/moonfly.tmux)
