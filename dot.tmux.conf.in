@@ -42,6 +42,10 @@ bind r source-file ~/.tmux.conf
 setenv -g SSH_AUTH_SOCK $SSH_AUTH_SOCK
 bind-key o send-keys 'eval "export $(tmux show-environment SSH_AUTH_SOCK)"' C-m
 
+# Let visible panes pass OSC 52 through to the terminal: OpenCode on WSL
+# copies through the terminal instead of a native clipboard.
+set -gw allow-passthrough on
+
 set -s copy-command 'lemonade copy'
 set -s set-clipboard off
 
