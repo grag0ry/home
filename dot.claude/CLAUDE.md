@@ -120,6 +120,13 @@ simplest solution that works and move on.
 - Match the comment density of the surrounding file.
 - In a shared component, do not name a specific product or caller.
 
+## Agent instructions
+
+- When a change makes a statement in the repo's `AGENTS.md` or `CLAUDE.md`
+  false, update that file in the same change.
+- When you lose time on a trap that the code does not show, propose a line
+  for that file. Do not add it without asking.
+
 ## Git
 
 - Commit only when I ask explicitly. Otherwise leave the changes in the
